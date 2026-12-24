@@ -1,19 +1,525 @@
-<!--V : 1.0.3-->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
-    <meta http-equiv="refresh" content="0; url=/home/">
-    <link rel="icon" type="image/png" href="favicon.svg">
-    <title>lix website</title>
+    <title>Lix - Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #00041a;
+            --cyan: #00e1ff;
+            --cyan-glow: rgba(0, 225, 255, 0.35);
+            --card-border: rgba(255, 255, 255, 0.16);
+            --card-bg: linear-gradient(145deg, rgba(16, 0, 162, 0.28), rgba(10, 14, 30, 0.65));
+            --panel-bg: rgba(8, 0, 50, 0.72);
+            --text-main: #ffffff;
+            --text-muted: #c2d1e5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(0, 225, 255, 0.08), transparent 35%),
+                radial-gradient(circle at 85% 80%, rgba(16, 0, 162, 0.22), transparent 40%);
+            color: var(--text-main);
+            font-family: 'Tajawal', sans-serif;
+            min-height: 100vh;
+            padding: 20px 14px 50px;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        /* شريط التنقل العلوي */
+        .navbar {
+            position: sticky;
+            top: 14px;
+            z-index: 100;
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+            margin-bottom: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: var(--cyan);
+            letter-spacing: 1px;
+        }
+
+        .brand img {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(0, 225, 255, 0.18);
+            border-color: var(--cyan);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: rgba(0, 225, 255, 0.28);
+            color: #00041a;
+            background-color: var(--cyan);
+            border-color: var(--cyan);
+            box-shadow: 0 0 12px var(--cyan-glow);
+        }
+
+        /* بانر فلسطين */
+        .palestine-banner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            padding: 10px 16px;
+            margin: 0 auto 24px;
+            max-width: 420px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .palestine-banner img {
+            width: 32px;
+            border-radius: 3px;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to left, transparent, rgba(0, 225, 255, 0.35), transparent);
+            margin: 24px auto;
+            max-width: 680px;
+        }
+
+        /* إدارة التبويبات / الأقسام */
+        .tab-section {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .tab-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* القسم الترحيبي */
+        .hero {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-style: oblique;
+            font-size: clamp(1.5rem, 4vw, 2.3rem);
+            color: var(--cyan);
+            border: 2px solid rgba(0, 225, 255, 0.55);
+            display: inline-block;
+            border-radius: 20px;
+            padding: 12px 28px;
+            box-shadow: 0 0 14px var(--cyan-glow);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            min-height: 64px;
+        }
+
+        .hero h1:hover {
+            box-shadow: 0 0 22px var(--cyan), 0 0 42px rgba(0, 225, 255, 0.25);
+            transform: translateY(-4px);
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 680px;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 225, 255, 0.3);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* البطاقات */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 22px;
+            margin: 18px auto;
+            max-width: 680px;
+            text-align: right;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 225, 255, 0.45);
+            box-shadow: 0 10px 26px rgba(0, 225, 255, 0.12);
+        }
+
+        .card h2 {
+            font-size: 1.3rem;
+            color: var(--cyan);
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        /* قائمة المهارات */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+            list-style: none;
+            margin-top: 12px;
+        }
+
+        .skill-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            direction: ltr;
+            justify-content: flex-end;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* شبكة المشاريع */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 18px;
+            margin-top: 14px;
+        }
+
+        .project-card {
+            margin: 0;
+            max-width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(0, 225, 255, 0.14);
+            color: var(--cyan);
+            border: 1px solid rgba(0, 225, 255, 0.35);
+            border-radius: 999px;
+            padding: 2px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .project-stats {
+            width: 100%;
+            border-radius: 10px;
+            margin: 12px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: block;
+        }
+
+        .card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        /* الأزرار والروابط */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            padding: 8px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.92rem;
+            transition: all 0.25s ease;
+        }
+
+        .btn:hover {
+            background: rgba(0, 225, 255, 0.2);
+            border-color: var(--cyan);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: rgba(0, 225, 255, 0.16);
+            border-color: rgba(0, 225, 255, 0.55);
+            color: var(--cyan);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 38px;
+            color: rgba(255, 255, 255, 0.45);
+            font-size: 0.88rem;
+        }
+
+        @media (max-width: 560px) {
+            .navbar {
+                justify-content: center;
+            }
+            .card {
+                padding: 18px;
+            }
+        }
+    </style>
 </head>
 <body>
-    
-    <hr>
-    <h1>في حال  حدوث خطا او لم تنقل تلقائيا :</h1>
-    <a href="./home/">الصفحة الرئيسية</a>
-    <hr>
+    <div class="container">
+        <!-- شريط التنقل -->
+        <header class="navbar">
+            <div class="brand">
+                <img src="favicon.svg" alt="Lix Logo">
+                <span>Lix</span>
+            </div>
+            <nav class="nav-links" aria-label="التنقل الرئيسي">
+                <button class="nav-btn active" data-tab="home">الصفحة الرئيسية</button>
+                <button class="nav-btn" data-tab="projects">مشاريعي</button>
+            </nav>
+        </header>
+
+        <!-- قسم علم فلسطين -->
+        <div class="palestine-banner">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/00/Flag_of_Palestine.svg" alt="علم فلسطين">
+            <span>✊ Free Palestine ✊</span>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/00/Flag_of_Palestine.svg" alt="علم فلسطين">
+        </div>
+
+        <hr>
+
+        <!-- قسم الصفحة الرئيسية -->
+        <main id="home" class="tab-section active">
+            <section class="hero">
+                <h1 id="typing-title">Hello, I'm Lix</h1>
+                <img src="i-am-programer.jpg" alt="انا مبرمج" class="hero-image">
+            </section>
+
+            <section class="card">
+                <h2>أنا إياد، المدعو بـ Lix</h2>
+                <p>أنا مطور ألعاب ومواقع بسيط، أستمتع ببناء الأنظمة والأدوات وتجربة التقنيات الجديدة.</p>
+                <div class="card-actions">
+                    <button class="btn btn-primary" onclick="switchTab('projects')">استعراض مشاريعي ←</button>
+                    <a class="btn" href="https://github.com/Lix2013" target="_blank" rel="noopener">حسابي على GitHub</a>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>تعريف عني</h2>
+                <p>اسمي <strong>Lix</strong>، وأتقن البرمجة بلغات مثل:</p>
+                <ul class="skills-grid">
+                    <li class="skill-item"><span>Rust</span><span class="dot" style="background-color: #ff4d4d;"></span></li>
+                    <li class="skill-item"><span>C++</span><span class="dot" style="background-color: #6cc2ff;"></span></li>
+                    <li class="skill-item"><span>Python</span><span class="dot" style="background-color: #3b82f6;"></span></li>
+                    <li class="skill-item"><span>C#</span><span class="dot" style="background-color: #22c55e;"></span></li>
+                    <li class="skill-item"><span>GDScript</span><span class="dot" style="background-color: #36d6aa;"></span></li>
+                    <li class="skill-item"><span>HTML / CSS / JS</span><span class="dot" style="background-color: #f97316;"></span></li>
+                </ul>
+            </section>
+
+            <section class="card" style="text-align: center;">
+                <h2>روابط التواصل</h2>
+                <div class="card-actions" style="justify-content: center;">
+                    <a class="btn btn-primary" href="https://github.com/Lix2013" target="_blank" rel="noopener">GitHub (@Lix2013)</a>
+                    <a class="btn" href="https://crates.io/crates/koyot_ss" target="_blank" rel="noopener">crates.io</a>
+                </div>
+            </section>
+        </main>
+
+        <!-- قسم المشاريع -->
+        <section id="projects" class="tab-section">
+            <div style="text-align: center; margin-bottom: 18px;">
+                <h2 style="font-family: 'Orbitron', sans-serif; color: var(--cyan); font-size: 1.7rem;">My Projects</h2>
+                <p style="color: var(--text-muted);">مجموعة من مشاريعي الحالية في تطوير الأنظمة، الخوادم، وأدوات Rust.</p>
+            </div>
+
+            <div class="projects-grid">
+                <!-- مشروع Koyot OS -->
+                <article class="card project-card">
+                    <div>
+                        <span class="badge">OS / Bootloader</span>
+                        <h2>Koyot OS</h2>
+                        <p>مشروع بسيط خاص بي يحمل هدف تعلم بنية الأنظمة ومحملات الإقلاع.</p>
+                        <img
+                            class="project-stats"
+                            src="https://github-readme-stats.vercel.app/api/pin/?username=Lix2013&repo=koyot-os&theme=dark&v=2"
+                            alt="إحصائيات Koyot OS"
+                            loading="lazy"
+                        >
+                    </div>
+                    <div class="card-actions">
+                        <a class="btn btn-primary" href="https://github.com/Lix2013/koyot-os" target="_blank" rel="noopener">عرض المستودع</a>
+                    </div>
+                </article>
+
+                <!-- مشروع Lix Server -->
+                <article class="card project-card">
+                    <div>
+                        <span class="badge">Server / API</span>
+                        <h2>Lix Server</h2>
+                        <p>سيرفري الخاص والمخصص لاستضافة وتجربة الخدمات الخاصة بي.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a class="btn btn-primary" href="https://lix-server.opik.net/" target="_blank" rel="noopener">زيارة السيرفر</a>
+                    </div>
+                </article>
+
+                <!-- مشروع KOYOT SS -->
+                <article class="card project-card">
+                    <div>
+                        <span class="badge">Rust • v0.1.0</span>
+                        <h2>KOYOT SS</h2>
+                        <p>
+                            أول تطبيق لي منشور على crates.io! بيئة سطح مكتب مصغرة مبنية باستخدام Rust و Macroquad،
+                            تدعم إنشاء وإغلاق النوافذ عبر اختصارات لوحة المفاتيح. المشروع في نسخته الأولية مع خطط طموحة للتطوير والتوسع.
+                        </p>
+                        <img
+                            class="project-stats"
+                            src="https://github-stats-extended.vercel.app/api/pin/?username=Lix2013&repo=koyot_ss&theme=dark"
+                            alt="إحصائيات KOYOT SS"
+                            loading="lazy"
+                        >
+                    </div>
+                    <div class="card-actions">
+                        <a class="btn btn-primary" href="https://github.com/Lix2013/koyot_ss" target="_blank" rel="noopener">المستودع على GitHub</a>
+                        <a class="btn" href="https://crates.io/crates/koyot_ss" target="_blank" rel="noopener">عرض على crates.io</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>© 2026 Lix — Built with HTML, CSS &amp; JavaScript</p>
+        </footer>
+    </div>
+
+    <script>
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const sections = document.querySelectorAll('.tab-section');
+
+        function switchTab(tabId) {
+            navButtons.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabId);
+            });
+            sections.forEach(sec => {
+                sec.classList.toggle('active', sec.id === tabId);
+            });
+            window.location.hash = tabId;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        navButtons.forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // فتح القسم المناسب إذا كان موجوداً في رابط URL (#projects)
+        const initialHash = window.location.hash.replace('#', '');
+        if (initialHash === 'home' || initialHash === 'projects') {
+            switchTab(initialHash);
+        }
+
+        // تأثير الكتابة للعنوان الرئيسي
+        const titleEl = document.getElementById('typing-title');
+        const fullText = "Hello, I'm Lix";
+        let charIndex = 0;
+
+        function typeTitle() {
+            if (charIndex <= fullText.length) {
+                titleEl.textContent = fullText.slice(0, charIndex);
+                charIndex++;
+                setTimeout(typeTitle, 90);
+            }
+        }
+
+        titleEl.textContent = '';
+        typeTitle();
+    </script>
 </body>
 </html>
